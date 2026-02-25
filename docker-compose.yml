@@ -1,0 +1,30 @@
+services:
+  web:
+    container_name: studently-web
+    image: php:apache
+    environment:
+      - USERNAME=toto
+      - PASSWORD=python
+    ports:
+      - 80:80
+    volumes:
+      - ./website:/var/www/html
+    networks:
+      - studently-network
+    depends_on:
+      - api
+
+  api:
+    container_name: studently-api
+    image: mauricenahounme/studently:1.13
+    ports:
+      - 5000:5000
+    volumes:
+      - ./simple_api/student_age.json:/data/student_age.json
+    networks:
+      - studently-network
+
+networks:
+  studently-network:
+    driver: bridge
+    name: studently-network
